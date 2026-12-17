@@ -25,7 +25,7 @@ fn has_required_files(path: &Path) -> bool {
 pub fn find_model_dir(resource_dir: Option<&Path>) -> Result<PathBuf> {
     let mut candidates = Vec::new();
     if let Some(resource_dir) = resource_dir {
-        candidates.push(resource_dir.join(MODEL_DIR_NAME));
+        candidates.push(resource_dir.join(format!("resources/{MODEL_DIR_NAME}")));
     }
     candidates.push(manifest_dir().join(format!("resources/{MODEL_DIR_NAME}")));
     candidates.push(manifest_dir().join(format!("../{MODEL_DIR_NAME}")));

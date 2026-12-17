@@ -23,10 +23,11 @@ fn find_ort_dylib_with_env_var_override() {
 }
 
 #[test]
-fn find_ort_dylib_with_resource_dir() {
-    // Create a resource dir with a fake dylib
+fn find_ort_dylib_in_bundled_resources_subdirectory() {
+    // Tauri bundles "resources/libonnxruntime.dylib" at <resource_dir>/resources/libonnxruntime.dylib
     let tmp = tempfile::tempdir().unwrap();
-    let fake_dylib = tmp.path().join("libonnxruntime.dylib");
+    std::fs::create_dir(tmp.path().join("resources")).unwrap();
+    let fake_dylib = tmp.path().join("resources/libonnxruntime.dylib");
     std::fs::write(&fake_dylib, "fake").unwrap();
 
     // Ensure ORT_DYLIB_PATH doesn't interfere

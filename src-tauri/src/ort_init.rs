@@ -18,7 +18,7 @@ pub fn find_ort_dylib(resource_dir: Option<&Path>) -> Result<PathBuf> {
     }
 
     let candidates = [
-        resource_dir.map(|d| d.join("libonnxruntime.dylib")),
+        resource_dir.map(|d| d.join("resources/libonnxruntime.dylib")),
         Some(manifest_dir().join("resources/libonnxruntime.dylib")),
     ];
 
