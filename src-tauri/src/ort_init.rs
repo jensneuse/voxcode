@@ -46,6 +46,13 @@ pub fn init(resource_dir: Option<&Path>) -> Result<PathBuf> {
             );
             return Ok(dylib);
         }
+        // ort builds its errors through the ONNX Runtime API, so when the dylib
+        // fails to load it deadlocks instead of returning an error. Load it here
+        // first to report why, e.g. a missing dependency of the dylib.
+        unsafe { libloading::Library::new(&dylib) }.map_err(|e| {
+            let reason = std::error::Error::source(&e).map_or(e.to_string(), |s| s.to_string());
+            format!("Failed to load ONNX Runtime from {}: {reason}", dylib.display())
+        })?;
         let intra_threads = std::env::var("ORT_INTRA_THREADS")
             .ok()
             .and_then(|v| v.parse::<usize>().ok())
